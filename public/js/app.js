@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (overlay) {
             overlay.remove();
         }
-    }, 3000); // 3000ms = 3 segundos (debe coincidir con la duración total en CSS)
+    }, 5500); // 5500ms = 5.5 segundos (debe coincidir con la duración total en CSS)
     cargarCatalogo();
     // No cargamos globos automáticamente
 });
