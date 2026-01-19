@@ -1,0 +1,83 @@
+{
+  "whatsapp": "+593983444132",
+  "nombre_tienda": "K-Fun Fiesta",
+  "slogan": "Cómplices de tus momentos especiales",
+  "redes_sociales": {
+    "instagram": "kfun_fiesta",
+    "facebook": "K-FUN FIESTA"
+  },
+  "secciones": [
+    {
+      "id": "detalles",
+      "nombre": "Detalles",
+      "icono": "gift",
+      "color": "pink",
+      "directorio": "detalles",
+      "cantidad_productos": 8
+    },
+    {
+      "id": "sublimados",
+      "nombre": "Sublimados",
+      "icono": "star",
+      "color": "blue",
+      "directorio": "sublimados",
+      "cantidad_productos": 6
+    },
+    {
+      "id": "detalles-hombre",
+      "nombre": "Detalles para Hombre",
+      "icono": "heart",
+      "color": "indigo",
+      "directorio": "detalles-hombre",
+      "cantidad_productos": 5
+    },
+    {
+      "id": "esferas-navidad",
+      "nombre": "Esferas de Navidad",
+      "icono": "sparkles",
+      "color": "red",
+      "directorio": "esferas-navidad",
+      "cantidad_productos": 7
+    },
+    {
+      "id": "detalles-varios",
+      "nombre": "Detalles Varios",
+      "icono": "gift",
+      "color": "purple",
+      "directorio": "detalles-varios",
+      "cantidad_productos": 9
+    },
+    {
+      "id": "mega-desayunos",
+      "nombre": "Mega Desayunos",
+      "icono": "cake",
+      "color": "yellow",
+      "directorio": "mega-desayunos",
+      "cantidad_productos": 4
+    },
+    {
+      "id": "ramos-rosas",
+      "nombre": "Ramos de Rosas",
+      "icono": "heart",
+      "color": "rose",
+      "directorio": "ramos-rosas",
+      "cantidad_productos": 6
+    },
+    {
+      "id": "desayunos",
+      "nombre": "Desayunos",
+      "icono": "cake",
+      "color": "orange",
+      "directorio": "desayunos",
+      "cantidad_productos": 5
+    },
+    {
+      "id": "decoraciones",
+      "nombre": "Decoraciones",
+      "icono": "sparkles",
+      "color": "teal",
+      "directorio": "decoraciones",
+      "cantidad_productos": 10
+    }
+  ]
+}

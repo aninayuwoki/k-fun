@@ -1,0 +1,162 @@
+/* Solo animaciones sutiles para cargar elementos */
+
+/* Animación de entrada para las tarjetas */
+.section-card, .product-card, .corporate-card {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+/* Escalonar animaciones */
+.section-card:nth-child(1) { animation-delay: 0.1s; }
+.section-card:nth-child(2) { animation-delay: 0.15s; }
+.section-card:nth-child(3) { animation-delay: 0.2s; }
+.section-card:nth-child(4) { animation-delay: 0.25s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Confetti (Opcional, mantener oculto por defecto) */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+
+/* =========================================
+   ESTILOS DE LA PANTALLA DE INTRODUCCIÓN
+========================================= --> */
+
+/* El contenedor que cubre toda la pantalla */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Usamos un fondo blanco limpio o un gris muy claro para que coincida con la web */
+    background-color: #ffffff; 
+    z-index: 99999; /* Debe estar por encima de TODO */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* La animación de salida del overlay completo */
+    animation: fadeOutOverlay 0.5s ease-out forwards;
+    /* Esta demora debe ser la suma de las animaciones internas + un pequeño tiempo de espera */
+    animation-delay: 2.5s; 
+}
+
+/* Clase para ocultar el overlay via JS si es necesario */
+body.intro-finished #intro-overlay {
+    display: none;
+}
+
+/* El contenedor del texto */
+.intro-content {
+    font-family: 'Montserrat', sans-serif; /* Usamos tu tipografía fuerte */
+    font-weight: 800;
+    font-size: 5rem; /* Tamaño grande e impactante */
+    color: var(--primary); /* Usamos el color rosa corporativo (definido en styles.css) */
+    display: flex;
+    align-items: center;
+    /* Si no tienes la variable var(--primary) definida aún, usa el color directo: #D81B60 */
+    color: #D81B60; 
+}
+
+/* Estilos para la "K" que salta */
+.intro-k {
+    display: inline-block;
+    /* Animación de rebote */
+    animation: kJumpIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0; /* Empieza invisible */
+}
+
+/* Contenedor para el efecto de "despliegue" del "-Fun" */
+.intro-fun-container {
+    display: inline-block;
+    overflow: hidden; /* Importante para el efecto de revelado */
+    white-space: nowrap;
+    width: 0; /* Empieza sin ancho */
+    /* Animación de ensanchamiento */
+    animation: funReveal 0.6s ease-out forwards;
+    animation-delay: 0.8s; /* Empieza justo después de que la K aterriza */
+}
+
+.intro-fun {
+    display: inline-block;
+    padding-left: 5px;
+}
+
+/* --- KEYFRAMES (Las Animaciones) --- */
+
+/* 1. La K salta al centro (efecto rebote) */
+@keyframes kJumpIn {
+    0% {
+        opacity: 0;
+        transform: scale(0) translateY(50px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.2) translateY(-10px); /* Un pequeño exceso de escala para el rebote */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* 2. El -Fun se revela expandiéndose */
+@keyframes funReveal {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: auto; /* Se expande al ancho necesario */
+        opacity: 1;
+    }
+}
+
+/* 3. Todo el overlay desaparece suavemente */
+@keyframes fadeOutOverlay {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Responsive: hacer el texto más pequeño en móviles */
+@media (max-width: 768px) {
+    .intro-content {
+        font-size: 3rem;
+    }
+}
